@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Профиль Нурлана</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#0b1220,#071026);
+      color:#e6eef6;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    .container{
+      width:900px;max-width:95%;background:rgba(255,255,255,0.02);border-radius:12px;padding:22px;display:grid;grid-template-columns:240px 1fr;gap:20px;border:1px solid rgba(255,255,255,0.03)
+    }
+
+    .profile{background:rgba(0,0,0,0.25);padding:16px;border-radius:10px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .avatar{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .avatar svg{width:100%;height:100%}
+    h1{font-size:18px;margin:6px 0 0 0}
+    .handle{color:#9aa4b2;font-size:13px}
+
+    .card{background:transparent;padding:14px;border-radius:10px}
+    .greet{font-weight:600;font-size:20px;margin:0}
+    .muted{color:#9aa4b2}
+
+    .section{margin-top:14px}
+    .section h2{font-size:14px;margin:0 0 8px 0;font-weight:600}
+    .list{display:flex;flex-direction:column;gap:8px}
+    .item{padding:10px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+    .item small{display:block;color:#9aa4b2;font-size:13px}
+    .item .value{margin-top:6px;font-weight:600}
+
+    .footer{margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+    .cta{padding:9px 12px;border-radius:8px;background:#16a34a;color:#001;cursor:pointer;font-weight:700;border:none}
+
+    @media (max-width:820px){.container{grid-template-columns:1fr}.avatar{width:110px;height:110px}}
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <aside class="profile" aria-label="Шапка профиля">
+      <figure class="avatar" aria-hidden="true">
+        <!-- можно заменить SVG на фотографию -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="avatar">
+          <rect width="120" height="120" rx="20" fill="#08131a" />
+          <circle cx="60" cy="60" r="35" fill="#112129" />
+          <circle cx="50" cy="52" r="6" fill="#cfead6" />
+          <circle cx="70" cy="52" r="6" fill="#cfead6" />
+          <path d="M45 72 q15 10 30 0" stroke="#72f0a1" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </figure>
+
+      <div>
+        <h1>айнур алексеев</h1>
+        <div class="handle">web-разработчик</div>
+      </div>
+
+      <div style="width:100%;display:flex;gap:8px;justify-content:center;margin-top:6px">
+        <button class="cta" aria-hidden="true">связаться</button>
+      </div>
+    </aside>
+
+    <section class="card">
+      <div>
+        <p class="greet">Привет, меня зовут Айнур.</p>
+        <p class="muted" style="margin-top:8px">Мне нравится развиваться в веб-разработке и применяю свои знания на практике.</p>
+      </div>
+
+      <div class="section">
+        <h2>чем люблю заниматься</h2>
+        <div class="list">
+          <div class="item">
+            <small>хобби</small>
+            <div class="value">люблю слушать музыку  </div>
+          </div>
+
+          <div class="item">
+            <small>навыки</small>
+            <div class="value"> HTML, CSS, JavaScript, PostgreSQL, Docker, Redis, </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>где учусь</h2>
+        <p class="muted"><a href="https://www.progkids.com/">Progkids</a></p>
+      </div>
+
+      <div class="section">
+        <h2>дополнительная информация</h2>
+        <p class="muted">Планирую стать хорошим праграмистом и помогать людям .</p>
+      </div>
+
+      <div class="footer">
+        <div style="font-size:13px;color:#9aa4b2">последнее обновление: 31 октября 2025</div>
+        <div>
+          <button class="cta" onclick="copyHTML()">скопировать html</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function copyHTML(){
+      const html = `<!doctype html>\n` + document.documentElement.outerHTML;
+      navigator.clipboard?.writeText(html).then(()=>{
+        alert('html страницы скопирован в буфер обмена — вставьте в файл .html');
+      }).catch(()=>{alert('не удалось скопировать автоматически — откройте исходник и скопируйте вручную.');});
+    }
+  </script>
+</body>
+</html>
